@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الآلة الحاسبة الاحترافية - رضا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تنسيقات عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif; /* خط عربي حديث وجميل */
+            direction: rtl; /* لضمان التنسيق العربي الصحيح */
+        }
+
+        body {
+            /* الخلفية الافتراضية (لصفحة البداية) */
+            background: linear-gradient(135deg, #b86e19 0%, #2a1986 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0; 
+            transition: background 0.5s ease; /* انتقال سلس عند التبديل */
+        }
+
+        /* إخفاء وإظهار الأقسام عبر JavaScript */
+        .page-section {
+            display: flex; /* الافتراضي لتمكين العرض المرن */
+            width: 100%;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ==================================== */
+        /* 1. تنسيقات واجهة البداية */
+        /* ==================================== */
+
+        .intro-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 60px 80px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.5s ease;
+        }
+
+        .intro-container:hover {
+            transform: scale(1);
+        }
+
+        .creator-name {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .professional-name {
+            font-family: 'Scheherazade New', serif; /* خط عربي تقليدي مزخرف */
+            font-size: 48px;
+            font-weight: 900;
+            color: #ff5722; /* لون برتقالي حيوي */
+            display: block;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .start-button {
+            display: inline-block;
+            padding: 15px 40px;
+            margin-top: 40px;
+            background-color: #b39d22; /* لون أزرق جذاب */
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .start-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+        }
+
+        /* ====================================== */
+        /* 2. تنسيقات واجهة الآلة الحاسبة */
+        /* ====================================== */
+
+        .calc-page-container {
+            align-items: flex-start; 
+        }
+
+        .calc-main-content {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        /* تنسيقات الشريط الجانبي (الإرشادات وأهمية الحساب) */
+        .calc-sidebar {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-right: 5px solid #007bff; 
+        }
+
+        .sidebar-heading {
+            font-family: 'Scheherazade New', serif;
+            font-size: 30px;
+            color: #333;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding-right: 0;
+            margin-bottom: 30px;
+        }
+
+        .instructions-list li {
+            background-color: #f1f8e9;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-weight: 400;
+            color: #4a4a4a;
+        }
+
+        /* تنسيق الجمل المزخرفة */
+        .instruction-step, .equal-sign, .clear-sign, .operator-sign {
+            font-weight: 700;
+            color: #388e3c; 
+            margin-left: 5px;
+        }
+
+        .importance-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #bbdefb;
+            box-shadow: inset 0 0 10px rgba(0, 123, 255, 0.1);
+        }
+
+        .importance-title {
+            color: #d81b60; 
+            border-bottom: 2px solid #d81b60;
+        }
+
+        .importance-text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+            margin-top: 15px;
+            border-right: 3px solid #007bff;
+            padding-right: 10px;
+        }
+
+        /* تنسيقات الآلة الحاسبة */
+        .calculator-wrapper {
+            flex: 1.5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .calculator {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            width: 350px;
+        }
+
+        .display {
+            width: 100%;
+            height: 80px;
+            background-color: #222;
+            color: #00ff00;
+            font-size: 40px;
+            text-align: left;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-family: monospace;
+            overflow: hidden;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 20px;
+            font-size: 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+            font-weight: 700;
+        }
+
+        .number {
+            background-color: #666;
+            color: white;
+        }
+        .number:hover {
+            background-color: #777;
+        }
+
+        .operator {
+            background-color: #ff9800;
+            color: white;
+        }
+        .operator:hover {
+            background-color: #e68900;
+        }
+
+        .clear {
+            background-color: #f44336;
+            color: white;
+            grid-column: span 1;
+        }
+        .clear:hover {
+            background-color: #d32f2f;
+        }
+
+        .equal {
+            background-color: #4caf50;
+            color: white;
+            grid-column: span 2;
+        }
+        .equal:hover {
+            background-color: #388e3c;
+        }
+
+        .zero-btn {
+            grid-column: span 2;
+        }
+        
+        /* ==================================== */
+        /* 3. التجاوب مع الأجهزة الصغيرة (Media Queries) */
+        /* ==================================== */
+        
+        @media (max-width: 992px) {
+            /* تغيير تنسيق الصفحة الرئيسية للعرض على شكل عمود واحد */
+            .calc-main-content {
+                flex-direction: column; /* ترتيب العناصر عموديًا (الشريط الجانبي ثم الآلة) */
+                width: 95%;
+                max-width: none;
+                margin: 20px auto;
+                gap: 20px;
+            }
+
+            /* الشريط الجانبي (الإرشادات) */
+            .calc-sidebar {
+                order: 2; /* يظهر الشريط الجانبي بعد الآلة الحاسبة */
+                border-right: none;
+                border-top: 5px solid #007bff; /* نقل خط الزينة للأعلى */
+            }
+
+            /* حاوية الآلة الحاسبة */
+            .calculator-wrapper {
+                order: 1; /* تظهر الآلة الحاسبة أولاً في الأجهزة المحمولة */
+                margin-top: 20px;
+                align-items: center;
+                width: 100%;
+            }
+
+            .calculator {
+                width: 100%; /* جعل الآلة الحاسبة تأخذ عرض الحاوية بالكامل */
+                max-width: 350px; /* تحديد أقصى عرض لتبقى مريحة */
+                padding: 15px;
+            }
+
+            .display {
+                height: 70px;
+                font-size: 36px;
+            }
+
+            .btn {
+                padding: 18px;
+                font-size: 20px;
+            }
+
+            /* تنسيق قسم الانترو لشاشات الهاتف */
+            .intro-container {
+                padding: 40px 30px;
+                /* ضمان عدم توسعها كثيرًا على شاشات الهواتف الطويلة */
+                transform: none; 
+            }
+            .intro-container:hover {
+                transform: none;
+            }
+
+            .professional-name {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="intro-section" class="page-section intro-page-container">
+        <div class="intro-container">
+            <h1 class="creator-name">
+                صنع هذا الموقع بواسطة
+                <span class="professional-name">رضا محمودعاقولة</span>
+                <img width="300" src="Screenshot_٢٠٢٥١٠٠٣_٢١٥٧٣٦_Google.jpg" alt="logo">
+            </h1>
+            
+            <button class="start-button" onclick="showCalculator()">ابدأ الحساب</button>
+        </div>
+    </div>
+
+    <div id="calculator-section" class="page-section calc-page-container" style="display: none;">
+        <div class="calc-main-content">
+            <aside class="calc-sidebar">
+                <h2 class="sidebar-heading">طريقة تشغيل الآلة الحاسبة</h2>
+                <ol class="instructions-list">
+                    <li><span class="instruction-step">1.</span> أدخل الرقم الأول.</li>
+                    <li><span class="instruction-step">2.</span> اضغط على العملية المطلوبة (<span class="operator-sign">+، -، ×، ÷</span>).</li>
+                    <li><span class="instruction-step">3.</span> أدخل الرقم الثاني.</li>
+                    <li><span class="instruction-step">4.</span> اضغط على زر التساوي (<span class="equal-sign">=</span>) للنتيجة.</li>
+                    <li><span class="instruction-step">5.</span> استخدم زر المسح (<span class="clear-sign">C</span>) لبدء عملية جديدة.</li>
+                </ol>
+                
+                <div class="importance-section">
+                    <h2 class="sidebar-heading importance-title">🌟 أهمية الحساب 🌟</h2>
+                    <p class="importance-text">
+                        الحساب هو لغة الكون، يفتح آفاقاً للعقل ويعزز دقة التفكير.
+                    </p>
+                    <p class="importance-text">
+                        الرياضيات هي أساس التقدم العلمي والتكنولوجي، فاحرص على إتقانها
+                    </p>
+                    <div style="background-color: #e0f7fa; padding: 20px; border-left: 5px solid #00BCD4; margin: 20px auto; max-width: 600px;">
+                        <h3 style="color: #00838F; text-transform: uppercase; letter-spacing: 1px;">
+                            ⭐ إنجاز هام: أول مشروع لي!
+                        </h3>
+                        
+                        <ul style="list-style-type: '🚀 '; padding-left: 20px; font-size: 1.05em;">
+                            <li>هذا يمثل البداية الرسمية لرحلتي في عالم التطوير.</li>
+                            <li>كل جزء منه كُتب بشغف كبير وعمل متواصل.</li>
+                            <li>أتطلع إلى تلقي آرائكم القيمة وتطويره باستمرار.</li>
+                            <li>لحظة فخر: تم الانتهاء بنجاح!</li>
+                        </ul>
+
+                        <p style="margin-top: 20px; color: #555;">
+                            أتمنى أن أكون قد وُفقت في تقديم شيء مفيد.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="calculator-wrapper">
+                <div class="calculator">
+                    <input type="text" class="display" id="display" disabled value="0">
+                    <div class="buttons">
+                        <button class="btn clear" onclick="clearDisplay()">C</button>
+                        <button class="btn operator" onclick="setOperator('/')">÷</button>
+                        <button class="btn operator" onclick="setOperator('*')">×</button>
+                        <button class="btn operator" onclick="setOperator('-')">-</button>
+
+                        <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                        <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                        <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                        <button class="btn operator" onclick="setOperator('+')">+</button>
+
+                        <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                        <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                        <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                        
+                        <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                        <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                        <button class="btn number" onclick="appendToDisplay('3')">3</button>
+
+                        <button class="btn number zero-btn" onclick="appendToDisplay('0')">0</button>
+                        <button class="btn number dot" onclick="appendToDisplay('.')">.</button>
+                        <button class="btn equal" onclick="calculateResult()">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // دالة تبديل الواجهة
+        function showCalculator() {
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('calculator-section').style.display = 'flex';
+            // تغيير تنسيقات الجسم بالكامل لتناسب الآلة الحاسبة
+            document.body.style.background = 'linear-gradient(to right, #e3f2fd, #bbdefb)';
+            document.body.style.alignItems = 'flex-start';
+            document.body.style.padding = '40px 0';
+        }
+
+        // ======================================
+        // كود الآلة الحاسبة (JavaScript Logic)
+        // ======================================
+        const display = document.getElementById('display');
+        let currentInput = '0';
+        let operator = null;
+        let previousValue = null;
+        let waitingForSecondOperand = false;
+
+        function updateDisplay() {
+            // للتحكم في طول الرقم المعروض وتجنب المشاكل
+            if (currentInput.length > 15 && currentInput !== 'خطأ') {
+                 // عرض 15 خانة بحد أقصى لتجنب الإطالة المفرطة
+                 display.value = parseFloat(currentInput).toPrecision(15);
+            } else {
+                 display.value = currentInput;
+            }
+           
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            operator = null;
+            previousValue = null;
+            waitingForSecondOperand = false;
+            updateDisplay();
+        }
+
+        function appendToDisplay(value) {
+            // منع تكرار النقطة العشرية
+            if (value === '.' && currentInput.includes('.')) return;
+
+            // إذا كان الإدخال هو '0' أو كنا ننتظر الرقم الثاني، نبدأ إدخال جديد
+            if (currentInput === '0' || waitingForSecondOperand || currentInput === 'خطأ') {
+                if (value !== '.') {
+                    currentInput = value;
+                } else {
+                    currentInput = '0.';
+                }
+                waitingForSecondOperand = false;
+            } else {
+                currentInput += value;
+            }
+            updateDisplay();
+        }
+
+        function performCalculation(op, first, second) {
+            first = parseFloat(first);
+            second = parseFloat(second);
+            if (isNaN(first) || isNaN(second)) return second;
+            
+            switch (op) {
+                case '+': return first + second;
+                case '-': return first - second;
+                case '*': return first * second;
+                case '/': 
+                    if (second === 0) {
+                        return 'خطأ'; // رسالة خطأ عند القسمة على صفر
+                    }
+                    return first / second;
+                default: return second;
+            }
+        }
+
+        function setOperator(nextOperator) {
+            const inputValue = currentInput;
+             if (currentInput === 'خطأ') return; // منع العمليات بعد الخطأ
+
+            // إذا كان هناك عملية سابقة ولم يتم إدخال المعامل الثاني بعد، قم بالحساب أولاً
+            if (operator && !waitingForSecondOperand) {
+                const result = performCalculation(operator, previousValue, inputValue);
+                currentInput = String(result);
+                previousValue = result;
+            } else {
+                previousValue = inputValue;
+            }
+
+            waitingForSecondOperand = true;
+            operator = nextOperator;
+            updateDisplay();
+        }
+
+        function calculateResult() {
+            const inputValue = currentInput;
+            
+            if (operator === null || currentInput === 'خطأ') return; 
+
+            if (previousValue !== null) {
+                const result = performCalculation(operator, previousValue, inputValue);
+                currentInput = String(result);
+                operator = null; 
+                previousValue = null; 
+                waitingForSecondOperand = true; // لكي يبدأ إدخال جديد مباشرة
+                updateDisplay();
+            }
+        }
+        
+        // تشغيل البداية
+        clearDisplay();
+    </script>
+
+</body>
+</html>
